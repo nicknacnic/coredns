@@ -68,4 +68,5 @@ var Directives = []string{
 	"sign",
 	"view",
 	"nomad",
+	"aidrr",
 }

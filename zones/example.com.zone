@@ -1,0 +1,35 @@
+$ORIGIN example.com.
+$TTL 300
+
+@   IN SOA ns1.example.com. hostmaster.example.com. (
+        1       ; serial
+        3600    ; refresh
+        600     ; retry
+        604800  ; expire
+        86400   ; minimum
+)
+    IN NS  ns1.example.com.
+ns1 IN A   127.0.0.1
+
+; ----------------------------------------------------------------------
+; Demo #1: RFC3597 generic record form (unknown/private RR served as raw bytes)
+; ----------------------------------------------------------------------
+agent1._aidraw  IN  TYPE65401  \# 170 (
+  0100000120354edc0a0f26dd973dd6c6
+  81338bb189bb42137697484d795b4b5d
+  7d0426c1fb010120354edc0a0f26dd97
+  3dd6c681338bb189bb42137697484d79
+  5b4b5d7d0426c1fb6168747470733a2f
+  2f7261772e6769746875627573657263
+  6f6e74656e742e636f6d2f6f70656e61
+  692f636861746770742d726574726965
+  76616c2d706c7567696e2f6d61696e2f
+  2e77656c6c2d6b6e6f776e2f61692d70
+  6c7567696e2e6a736f6e
+)
+
+; ----------------------------------------------------------------------
+; Demo #2: New mnemonic private-use RR type "AID" (TYPE65400) with parsed RDATA
+; IMPORTANT: Use parentheses for multi-line continuation, NOT backslashes.
+; ----------------------------------------------------------------------
+agent2._aid IN AID v=1 flags=0 hash=sha256:354edc0a0f26dd973dd6c681338bb189bb42137697484d795b4b5d7d0426c1fb uri=https://raw.githubusercontent.com/openai/chatgpt-retrieval-plugin/main/.well-known/ai-plugin.json
